@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:1337/api/customers
+
+### Get all customers
+GET {{baseUrl}} HTTP/1.1
+
+### Get one customer
+GET {{baseUrl}}/1 HTTP/1.1
+
+### Create a customer
+POST {{baseUrl}} HTTP/1.1
+content-type: application/json
+
+{
+    "firstName": "Chris",
+    "lastName": "Cusack",
+    "ssn": "123-456-789"
+}
+
+### Create with bad data (expect 400 and a list of messages)
+POST {{baseUrl}} HTTP/1.1
+content-type: application/json
+
+{
+    "firstName": "Al",
+    "lastName": "Cu",
+    "ssn": "123"
+}
+
+### Update a customer (change the id to one that exists)
+PATCH {{baseUrl}}/1 HTTP/1.1
+content-type: application/json
+
+{
+    "firstName": "Christopher"
+}
+
+### Delete a customer (change the id to one that exists)
+DELETE {{baseUrl}}/7 HTTP/1.1

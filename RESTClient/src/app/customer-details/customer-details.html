@@ -1,0 +1,89 @@
+<div class="container">
+    @if(loadingCustomer){
+        <div class="text-center">
+            <div class="spinner-border text-primary text-center" role="status"></div>
+            <h3>Loading customer...</h3>
+        </div>
+    }
+    
+    <div class="card mt-2">
+        <form autocomplete="off" #customerForm="ngForm" (ngSubmit)="onFormSubmit(customerForm)" novalidate>
+            <div class="card-body form-group">
+                @if(customer.id){
+                <label for="">Id</label>
+
+                <input name="id" #id="ngModel" [(ngModel)]="customer.id" class="form-control" readonly>
+                }
+
+                <label for="">First Name</label>
+
+                <input type="text" [(ngModel)]="customer.firstName" required minlength="2" name="firstName"
+                    #firstName="ngModel" class="form-control">
+
+                @if(firstName?.touched || firstName?.dirty || customerForm.submitted) {
+                @if(firstName?.errors?.['required']){
+                <div class="err"><i class="fa-solid fa-circle-xmark"></i> First name is required</div>
+                }
+
+                @if(firstName?.errors?.['minlength']) {
+                <div class="err">
+                    <i class="fa-solid fa-circle-xmark"></i> First name min length is
+                    {{firstName?.errors?.['minlength'].requiredLength}}
+                </div>
+                }
+                }
+
+                <label for="">Last Name</label>
+                <input [(ngModel)]="customer.lastName" required minlength="5" name="lastName" #lastName="ngModel"
+                    type="text" class="form-control">
+
+                @if(lastName?.touched || lastName?.dirty || customerForm.submitted) {
+                @if(lastName?.errors?.['required']){
+                <div class="err"><i class="fa-solid fa-circle-xmark"></i> Last name is required</div>
+                }
+
+                @if(lastName?.errors?.['minlength']) {
+                <div class="err">
+                    <i class="fa-solid fa-circle-xmark"></i> Last name min length is
+                    {{lastName?.errors?.['minlength'].requiredLength}}
+                </div>
+                }
+                }
+
+                <label for="">SSN</label>
+                <input type="text" [(ngModel)]="customer.ssn" required pattern="\d{3}-\d{3}-\d{3}" name="ssn"
+                    #ssn="ngModel" class="form-control">
+
+                @if (ssn?.touched || ssn?.dirty || customerForm.submitted)
+                {
+                @if(ssn?.errors?.['required']){
+                <div class="err"><i class="fas fa-exclamation-circle err"></i> SSN is required</div>
+                }
+
+                @if(ssn?.errors?.['pattern']){
+                <div class="err"><i class="fas fa-exclamation-circle err"></i> SSN is invalid format</div>
+                }
+                }
+
+                <h4 class="mt-2">{{message}}</h4>
+
+                @if(!!messages.length){
+                <ul style="color: red;">
+                    @for(m of messages;track m){
+                    <li>
+                        {{m}}
+                    </li>
+                    }
+                </ul>
+                }
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-success">{{button}}</button>
+                @if(customerSaving){
+                <div class="spinner-border text-primary text-center spinner" role="status"
+                    style="height:20px;width:20px;margin-left:10px;"></div>
+                }
+            </div>
+        </form>
+    </div>
+</div>

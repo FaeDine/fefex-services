@@ -1,0 +1,16 @@
+{
+  "name": "restserver",
+  "version": "1.0.0",
+  "description": "Tiny customer REST API for FEF Exercise #9 (data is kept in data/customers.json, no database needed)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset": "node -e \"require('fs').copyFileSync('data/customers.seed.json','data/customers.json');console.log('customers.json reset')\""
+  },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
