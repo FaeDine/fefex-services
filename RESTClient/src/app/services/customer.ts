@@ -2,23 +2,26 @@ import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { CUSTOMER_LIST } from '../mocks/customer-mocks';
 import { Customer } from '../models/customer';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CustomerService {
   private customers: Customer[] = CUSTOMER_LIST;
-  // TODO 6.1: add API_URL and inject HttpClient here
+  private readonly API_URL: string = 'http://localhost:1337';
+
+  constructor(private httpClient: HttpClient) { }
 
   getCustomers(): Observable<Customer[]> {
-    // TODO 6.1: replace the mock data with a GET to /api/customers
-    return of(this.customers);
+    const apiMethod: string = `${this.API_URL}/api/customers`;
+    return this.httpClient.get<Customer[]>(apiMethod);
   }
 
   getCustomer(id: string): Observable<Customer | undefined> {
-    // TODO 6.1: replace the mock data with a GET to /api/customers/:id
-    const queryCustomer: Customer | undefined = this.customers.find(c => c.id === id);
-    return of(queryCustomer);
+
+    const apiMethod: string = `${this.API_URL}/api/customers/${id}`;
+    return this.httpClient.get<Customer>(apiMethod);
   }
 
   /**
@@ -27,13 +30,18 @@ export class CustomerService {
    * @returns result of customer creation
    */
   createCustomer(customer: Customer): Observable<Customer> {
-    // TODO 6.1: replace the mock data with a POST to /api/customers
-    // (the server creates the id, so the pseudo auto-increment below goes away)
-    customer.id = (
-      Math.max(...this.customers.map(c => Number(c.id) || 0)) + 1
-    ).toString();
-    this.customers.push(customer);
-    return of(customer);
+    const apiMethod: string = `${this.API_URL}/api/customers`;
+    return this.httpClient.post<Customer>(apiMethod, customer, this.httpOptions());
+
+  }
+
+  private httpOptions(): object {
+    return {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      })
+    }
   }
 
   /**

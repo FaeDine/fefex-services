@@ -7,6 +7,7 @@ import { Customers } from './customers/customers';
 import { CustomerDetails } from './customer-details/customer-details';
 import { FormsModule } from '@angular/forms';
 import { Home } from './home/home';
+import { provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -21,8 +22,8 @@ import { Home } from './home/home';
     FormsModule
   ],
   providers: [
-    provideBrowserGlobalErrorListeners()
-    // TODO 6.1: add provideHttpClient() here (and import it)
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient()
   ],
   bootstrap: [App]
 })
